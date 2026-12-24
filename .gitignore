@@ -1,0 +1,101 @@
+############################
+# IDE
+############################
+.idea/
+.vscode/
+nbproject/
+.buildpath
+.project
+.settings/
+
+############################
+# OS files
+############################
+.DS_Store
+Thumbs.db
+
+############################
+# Composer
+############################
+/vendor/
+composer.phar
+
+############################
+# Environment
+############################
+.env
+.env.local
+
+############################
+# Logs
+############################
+*.log
+
+############################
+# Yii runtime (gerado automaticamente)
+############################
+/runtime/*
+!/runtime/.gitignore
+
+############################
+# Assets compilados (gerados automaticamente)
+############################
+/web/assets/*
+!/web/assets/.gitignore
+
+############################
+# PHPUnit / Codeception
+############################
+phpunit.phar
+/phpunit.xml
+tests/_output/*
+tests/_support/_generated
+
+############################
+# Vagrant
+############################
+.vagrant/
+
+############################
+# Node (caso use futuramente)
+############################
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+############################
+# Dumps de banco
+############################
+*.sql
+*.dump
+*.bak
+database_dump.sql
+
+############################
+# Arquivos temporários
+############################
+*.tmp
+*.temp
+*.swp
+*.swo
+
+############################
+# Uploads locais (se existir)
+############################
+web/uploads/*
+
+############################
+# Configurações locais
+############################
+/config/db-local.php
+/config/db.php
+
+############################
+# Arquivos locais manuais
+############################
+configs.txt
+script.sh
+regras.md
+/config/permite-demo.local
+/.playwright-mcp/

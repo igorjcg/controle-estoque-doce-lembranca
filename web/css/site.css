@@ -1,0 +1,580 @@
+/* Cores tiradas do logo: brigadeiro, o marrom do padrão, o rosa do "DL". */
+:root {
+    --brigadeiro: #4a2c20;
+    --padrao: #8f6a50;
+    --caramelo: #a86226;
+    --rosa: #b0325c;
+    --rosa-escuro: #8f254a;
+    --linha: #ead9d3;
+    --titulos: 'Baloo 2', 'Trebuchet MS', sans-serif;
+    --bs-body-font-family: 'Nunito Sans', system-ui, sans-serif;
+    --bs-body-color: #4a2c20;
+    --bs-body-bg: #fbf5f6;
+    --bs-link-color: #8f254a;
+    --bs-link-color-rgb: 143, 37, 74;
+    --bs-link-hover-color: #6d1b38;
+    --bs-link-hover-color-rgb: 109, 27, 56;
+    --bs-border-color: #ead9d3;
+}
+
+body {
+    min-height: 100vh;
+}
+
+h1, h2, h3, .h5 {
+    font-family: var(--titulos);
+    font-weight: 700;
+    color: var(--brigadeiro);
+}
+
+h1 {
+    font-size: 1.75rem;
+}
+
+h2 {
+    font-size: 1.25rem;
+}
+
+:focus-visible {
+    outline: 3px solid var(--rosa);
+    outline-offset: 2px;
+}
+
+main > .container {
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+}
+
+/* ---------- Botões e campos ---------- */
+
+.btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.btn-primary,
+.btn-success {
+    --bs-btn-bg: var(--rosa);
+    --bs-btn-border-color: var(--rosa);
+    --bs-btn-hover-bg: var(--rosa-escuro);
+    --bs-btn-hover-border-color: var(--rosa-escuro);
+    --bs-btn-active-bg: var(--rosa-escuro);
+    --bs-btn-active-border-color: var(--rosa-escuro);
+    --bs-btn-disabled-bg: #c9b3ad;
+    --bs-btn-disabled-border-color: #c9b3ad;
+}
+
+.btn-secondary,
+.btn-outline-primary {
+    --bs-btn-color: var(--brigadeiro);
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: var(--padrao);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--padrao);
+    --bs-btn-hover-border-color: var(--padrao);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--brigadeiro);
+    --bs-btn-active-border-color: var(--brigadeiro);
+}
+
+.form-control,
+.form-select {
+    min-height: 46px;
+    border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 .2rem rgba(176, 50, 92, .18);
+}
+
+.form-check-input:checked {
+    background-color: var(--rosa);
+    border-color: var(--rosa);
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.help-block {
+    color: #b02a37;
+}
+
+.error-summary {
+    color: #842029;
+    background: #fff;
+    border-left: 4px solid #b02a37;
+    padding: 10px 20px;
+    margin-bottom: 1rem;
+}
+
+/* ---------- Topo e menus ---------- */
+
+.topo {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background: var(--brigadeiro) url('../img/padrao.jpg') repeat;
+    box-shadow: inset 0 0 0 100px rgba(74, 44, 32, .82);
+}
+
+.topo-linha {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 60px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: #fff;
+    font-family: var(--titulos);
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+
+.marca:hover {
+    color: #fff;
+}
+
+.menu-topo {
+    display: none;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: .15rem;
+}
+
+.menu-topo-item {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 .65rem;
+    border-radius: 10px;
+    color: #f6e9e4;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.menu-topo-item i {
+    display: none;
+}
+
+.menu-topo-item:hover,
+.menu-topo-item.ativo {
+    background: #fff;
+    color: var(--brigadeiro);
+}
+
+.menu-conta {
+    display: none;
+}
+
+.btn-conta {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 1.6rem;
+}
+
+.menu-baixo {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 1030;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: #fff;
+    border-top: 2px dotted var(--padrao);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.menu-baixo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 60px;
+    border: 0;
+    background: transparent;
+    color: #7b625a;
+    font-size: .72rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.menu-baixo-item i {
+    font-size: 1.35rem;
+}
+
+.menu-baixo-item.ativo {
+    color: var(--rosa);
+}
+
+.logado main {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+/* Duas classes para vencer a altura fixa (30vh) do .offcanvas-bottom do Bootstrap. */
+.offcanvas-bottom.folha {
+    height: auto;
+    max-height: 90vh;
+    border-radius: 20px 20px 0 0;
+}
+
+.folha-item {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    border-bottom: 1px solid var(--linha);
+    background: transparent;
+    color: var(--brigadeiro);
+    font-weight: 700;
+    text-align: left;
+    text-decoration: none;
+}
+
+/* ---------- Moldura do logo: borda branca com pontilhado ---------- */
+
+.moldura {
+    background: #fff;
+    border-radius: 22px;
+    outline: 2px dotted var(--padrao);
+    outline-offset: -8px;
+    padding: 1.25rem;
+}
+
+/* ---------- Início e Vendas ---------- */
+
+.caixa {
+    width: 100%;
+    margin: 0;
+}
+
+.caixa th,
+.caixa td {
+    padding: .5rem 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.caixa th:first-child {
+    text-align: left;
+}
+
+.caixa .lucro {
+    font-family: var(--titulos);
+    font-size: 1.2rem;
+}
+
+.caixa .sobrou th,
+.caixa .sobrou td {
+    border-top: 2px dotted var(--padrao);
+    border-bottom: 2px dotted var(--padrao);
+    font-weight: 700;
+}
+
+.caixa .negativo {
+    color: #b02a37;
+}
+
+/* ---------- Receita e fazer ---------- */
+
+.consumo {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.consumo li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .35rem 0;
+    border-bottom: 1px dashed var(--linha);
+}
+
+/* ---------- Login ---------- */
+
+.visitante {
+    background: var(--padrao) url('../img/padrao.jpg') repeat;
+}
+
+.visitante main {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.visitante main > .container {
+    max-width: 420px;
+    padding-bottom: 1rem;
+}
+
+.cartao-login {
+    padding: 1.75rem 1.5rem;
+}
+
+.cartao-login img {
+    display: block;
+    width: 200px;
+    height: auto;
+    margin: 0 auto .5rem;
+}
+
+/* ---------- Tabelas e cartões ---------- */
+
+.card {
+    border-color: var(--linha);
+    border-radius: 14px;
+}
+
+.table {
+    --bs-table-bg: #fff;
+}
+
+.grid-view .table td,
+.grid-view .table th {
+    vertical-align: middle;
+}
+
+.grid-view .summary {
+    color: #7b625a;
+    font-size: .875rem;
+    margin-bottom: .5rem;
+}
+
+/* Ícones de ver, editar e excluir com área de toque. */
+.grid-view td a[aria-label] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+}
+
+.grid-view td a[aria-label] svg {
+    width: 1.1rem !important;
+}
+
+.pagination .page-link {
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pagination .active .page-link {
+    background: var(--rosa);
+    border-color: var(--rosa);
+}
+
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+@media (max-width: 767.98px) {
+    .page-actions,
+    .page-actions .btn,
+    .btn-responsive {
+        width: 100%;
+    }
+
+    .table-responsive {
+        overflow: visible;
+    }
+
+    table.tabela-cartoes,
+    table.tabela-cartoes tbody,
+    table.tabela-cartoes tr,
+    table.tabela-cartoes td {
+        display: block;
+        width: 100%;
+        border: 0;
+    }
+
+    table.tabela-cartoes {
+        background: transparent;
+        --bs-table-bg: transparent;
+        --bs-table-striped-bg: transparent;
+    }
+
+    table.tabela-cartoes thead {
+        display: none;
+    }
+
+    table.tabela-cartoes tr {
+        background: #fff;
+        border: 1px solid var(--linha);
+        border-radius: 14px;
+        padding: .5rem .85rem;
+        margin-bottom: .75rem;
+    }
+
+    table.tabela-cartoes td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .3rem 0;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    table.tabela-cartoes td::before {
+        content: attr(data-label);
+        color: #7b625a;
+        font-size: .85rem;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    table.tabela-cartoes tr[data-editar] {
+        cursor: pointer;
+    }
+
+    table.tabela-cartoes tr[data-editar]:active {
+        background: #f6ebe7;
+    }
+
+    /* Coluna de ações: sem rótulo, alinhada à direita. */
+    table.tabela-cartoes td[data-label=""] {
+        justify-content: flex-end;
+        gap: .25rem;
+    }
+
+    table.tabela-cartoes td[data-label=""]::before {
+        content: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .menu-baixo {
+        display: none;
+    }
+
+    .logado main {
+        padding-bottom: 0;
+    }
+
+    .marca span {
+        display: none;
+    }
+
+    .menu-topo {
+        display: flex;
+    }
+
+    .menu-conta {
+        display: block;
+        margin-left: auto;
+    }
+}
+
+@media (min-width: 1200px) {
+    .marca span {
+        display: inline;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ---------- Telas simples: uma coluna ---------- */
+
+.receita-view,
+.receita-index,
+.tela-simples {
+    max-width: 34rem;
+    margin-inline: auto;
+}
+
+.item-receita {
+    background: #fff;
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    padding: .6rem;
+    margin-bottom: .5rem;
+}
+
+.item-topo,
+.item-quanto {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+}
+
+.item-topo .btn {
+    font-size: 1.5rem;
+    min-width: 44px;
+    text-decoration: none;
+}
+
+.item-quanto {
+    margin-top: .5rem;
+}
+
+.item-quanto .form-control,
+.item-quanto .form-select {
+    flex: 1 1 0;
+}
+
+.item-extra {
+    display: block;
+    margin-top: .5rem;
+}
+
+.item-conversao {
+    margin: .35rem 0 0;
+    font-weight: 700;
+}
+
+.item-nota summary {
+    margin-top: .35rem;
+    min-height: 32px;
+    display: list-item;
+    color: var(--padrao);
+}
+
+.custo-receita p {
+    margin-bottom: .5rem;
+}
+
+.consumo .negativo {
+    color: #b02a37;
+}
+
+.custo-total {
+    margin-top: .75rem;
+    font-family: var(--titulos);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.custo-falta {
+    color: var(--caramelo);
+    font-weight: 700;
+}
